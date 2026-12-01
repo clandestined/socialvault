@@ -1,0 +1,8 @@
+# SocialVault prototype
+Deploy this directory as a Docker app, set API_TOKEN to a long random secret, expose PORT (default 8080), enable HTTPS. Open the assigned domain in Safari. Never expose without a token. Use only media you have permission to download.
+
+## iOS Shortcut (manual)
+Enable Share Sheet, accept URLs. Get URLs from Shortcut Input (or Clipboard). Repeat with each URL. Get Contents of URL: POST https://YOUR-HOST/jobs, JSON url=Repeat Item, mode=both, header Authorization=Bearer YOUR_TOKEN. Get Dictionary Value id. Repeat 120 times: Wait 3 seconds, GET /jobs/ID with same header. If status is done, get files list; repeat each item, calculate index = Repeat Index minus 1, GET /jobs/ID/files/INDEX with same header; Quick Look or Share (Save to Files / Photos for compatible media). Stop shortcut after completion; if error show error and stop. For multiple URLs use a separate helper shortcut per URL so stopping helper does not stop outer loop.
+
+## Limitations
+Prototype, not tested on Altare. Jobs are in memory, lost on restart; cleanup runs on requests after one hour. Single concurrent job. Gallery downloads may include videos and multiple files; video engine only single post, not full profiles. No hard aggregate disk quota, no cookie support, no persistent SQLite yet, no true thumbnail preview, no signed shortcut file. MKV/WebM may require Files rather than Photos. Configure hosting disk limits and use small posts only. Cloud IP blocks may occur. For production add outbound network restrictions (block private/internal destinations including redirects), disk quotas, persistent jobs, periodic cleanup and pinned tested dependencies. Do not expose to untrusted users.
